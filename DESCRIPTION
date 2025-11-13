@@ -1,0 +1,13 @@
+Package: PhysioHelper
+Type: Package
+Title: Physiological Parameter Derivation and Analysis Tools
+Version: 0.1.0
+Authors@R: person("Kernel236", family = NULL, email = "riccardo-del-signore@hotmail.it", role = c("aut", "cre"))
+Description: A collection of helper functions for deriving and analyzing 
+    physiological parameters in critical care research. Includes functions for 
+    predicted body weight calculation, respiratory mechanics, gas exchange, 
+    oxygen transport, and shunt calculations.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
