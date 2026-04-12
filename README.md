@@ -12,7 +12,7 @@
 
 ---
 
-## 📖 About
+##  About
 
 **PhysioHelper** is a personal collection of utility functions designed to save me from rewriting the same calculations across multiple research projects. These functions automate the derivation of common physiological parameters in critical care and respiratory medicine studies.
 
@@ -20,13 +20,13 @@ This package is a tool for my own workflow—nothing fancy, just practical funct
 
 > *"Write once, use everywhere"* — and avoid copy-paste errors along the way.
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 Special thanks to **Dr. Patrick D. Collins, MD** for the initial adaptation of these functions and for the foundational script development that inspired this package.
 
 ---
 
-## 📦 Installation
+##  Installation
 
 Install the development version directly from GitHub:
 
@@ -40,13 +40,13 @@ devtools::install_github("Kernel236/PhysioHelper")
 
 ---
 
-## 🔧 Core Functions
+##  Core Functions
 
 All functions work by taking a data frame, calculating a derived variable, and adding it as a new column. Every function includes robust error checking with clear messages.
 
 **NOTE:** Column names are passed as **strings** (with quotes).
 
-### 🏋️ Body Weight
+###  Body Weight
 
 #### `add_pbw_devine(data, sex, height_m, new_col = "pbw_kg")`
 
@@ -65,7 +65,7 @@ patients <- add_pbw_devine(patients, "sex", "height_m")
 
 ---
 
-### 🫀 Respiratory Mechanics
+###  Respiratory Mechanics
 
 #### `add_vt_per_pbw(data, tidal_volume_ml, pbw_kg, new_col = "vt_ml_per_kg_pbw")`
 
@@ -124,7 +124,7 @@ vent_data <- add_driving_pressure(vent_data, "pplat", "peep")
 
 ---
 
-### 💨 Gas Exchange & Dead Space
+###  Gas Exchange & Dead Space
 
 #### `add_paco2_mmhg(data, paco2_kpa, new_col = "paco2_mmHg")`
 
@@ -195,7 +195,7 @@ vent_data <- add_ve_vco2_ratio(vent_data, minute_ventilation_L_min = ve, vco2_ml
 
 ---
 
-### 🩸 Oxygen Transport & Shunt
+###  Oxygen Transport & Shunt
 
 #### `add_arterial_oxygen_content(data, hemoglobin_g_dL, sao2_fraction, pao2_mmHg, new_col = "cao2_ml_per_dL")`
 
@@ -302,7 +302,7 @@ abg_data <- add_aa_gradient(abg_data, "fio2", "pao2", "paco2")
 
 ---
 
-## 📊 Plot Label Functions
+##  Plot Label Functions
 
 Helper functions to create mathematical expression labels for ggplot2:
 
@@ -341,7 +341,7 @@ ggplot(data, aes(x = hb, y = cao2)) +
 
 ---
 
-## 💡 Complete Workflow Example
+##  Complete Workflow Example
 
 ```r
 library(PhysioHelper)
@@ -412,24 +412,10 @@ This gives you a complete physiological snapshot including:
 - Oxygenation severity (P/F ratio, A-a gradient)
 - Intrapulmonary shunt (Qs/Qt)
 
----
-
-## 📝 Development Roadmap
-
-- [x] Body weight calculations (Devine formula)
-- [x] Respiratory mechanics (compliance, driving pressure, VT/PBW)
-- [x] Gas exchange & dead space (VD/VT, V̇A, V̇E/V̇CO₂)
-- [x] Oxygen transport (CaO₂, CvO₂, CcO₂)
-- [x] Shunt fraction (Riley method)
-- [x] Oxygenation indices (P/F ratio, A-a gradient)
-- [ ] Oxygen delivery and consumption (DO₂, VO₂, O₂ER)
-- [ ] Respiratory work and effort (WOB, PTP)
-- [ ] Hemodynamic calculations (SVR, PVR, cardiac output)
-- [ ] Unit tests with `testthat`
 
 ---
 
-## 📄 License
+## License
 
 MIT License - see [LICENSE](LICENSE) file for details.
 
